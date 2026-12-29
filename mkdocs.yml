@@ -19,7 +19,7 @@
 # IN THE SOFTWARE.
 
 # Project information
-site_name: Aoi-Kui's website
+site_name: Aoi-Kui's Website
 site_url: https://fan050526.github.io/mkdocs-material/
 site_author: Aoi-Kui
 site_description: >-
@@ -31,7 +31,7 @@ site_description: >-
 #repo_url: https://github.com/squidfunk/mkdocs-material
 
 # Copyright
-copyright: Copyright &copy; 2016 - 2026 Martin Donath
+copyright: Designed by 盔盔葵 2026
 
 # Configuration
 theme:
@@ -67,21 +67,21 @@ theme:
   palette:
     - media: "(prefers-color-scheme)"
       toggle:
-        icon: material/brightness-auto
+        icon: material/link
         name: Switch to light mode
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: teal
-      accent: purple
+      primary: indigo
+      accent: indigo
       toggle:
-        icon: material/weather-sunny
+        icon: material/toggle-switch
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       primary: black
-      accent: lime
+      accent: indigo
       toggle:
-        icon: material/weather-night
+        icon: material/toggle-switch-off
         name: Switch to system preference
   font:
     text: Roboto
@@ -113,18 +113,20 @@ extra:
     provider: google
     property: !ENV GOOGLE_ANALYTICS_KEY
   social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/squidfunk
-    - icon: fontawesome/brands/docker
-      link: https://hub.docker.com/r/squidfunk/mkdocs-material/
-    - icon: fontawesome/brands/python
-      link: https://pypi.org/project/mkdocs-material/
-    - icon: fontawesome/brands/bluesky
-      link: https://bsky.app/profile/squidfunk.bsky.social
-    - icon: fontawesome/brands/mastodon
-      link: https://fosstodon.org/@squidfunk
+    #- icon: fontawesome/brands/github
+    #  link: https://github.com/squidfunk
+    #- icon: fontawesome/brands/docker
+    #  link: https://hub.docker.com/r/squidfunk/mkdocs-material/
+    #- icon: fontawesome/brands/python
+    #  link: https://pypi.org/project/mkdocs-material/
+    #- icon: fontawesome/brands/bluesky
+    #  link: https://bsky.app/profile/squidfunk.bsky.social
+    #- icon: fontawesome/brands/mastodon
+    #  link: https://fosstodon.org/@squidfunk
     - icon: fontawesome/brands/x-twitter
-      link: https://x.com/squidfunk
+      link: https://x.com/cockatoo_best
+    - icon: fontawesome/brands/qq
+      link: https://qm.qq.com/q/wFUqFWVXV
 
 # Extensions
 markdown_extensions:
@@ -182,15 +184,27 @@ not_in_nav: |
 # Page tree
 nav:
   - Home: index.md
-  - 我的Linux学习:
+  - 云鸠: 
+    - yunjiu/index.md
+  - Linux学习:
     - linux/index.md
-    - 基础操作: linux/basics.md
-    - 操作系统管理: linux/system-management.md
-    - 系统监控: linux/monitoring.md
-    - 网络管理: linux/network.md
-  - Blog:
+    - Linux 入门学习（4 周计划）:
+      - 学习包说明: linux/linux-ops-study/README.md
+      - 第 1 周：Linux 基础与常用命令: linux/linux-ops-study/week1-linux-basics.md
+      - 第 2 周：用户权限、进程、服务: linux/linux-ops-study/week2-user-process-service.md
+      - 第 3 周：磁盘、网络: linux/linux-ops-study/week3-storage-network.md
+      - 第 4 周：Shell 脚本与自动化: linux/linux-ops-study/week4-shell-automation.md
+      - 综合实验、自测题与面试题: linux/linux-ops-study/labs-and-quiz.md
+    - 简要:
+      - 基础操作: linux/basics.md
+      - 操作系统管理: linux/system-management.md
+      - 系统监控: linux/monitoring.md
+      - 网络管理: linux/network.md
+  - 观鸟日记:
+    - birds/index.md
+  - 博客:
     - blog/index.md
-  - Plugins:
+  - 游戏与实验:
     - plugins/index.md
     - Blog: plugins/blog.md
     - Group: plugins/group.md
