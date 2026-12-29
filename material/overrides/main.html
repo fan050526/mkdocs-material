@@ -76,6 +76,50 @@
       border-radius: 0.6rem;
       background: transparent;
     }
+
+    /* 页脚：右侧图标与 “Designed by ...” 同行，备案号与 “Made with ...” 同行 */
+    .md-footer-meta__inner .md-copyright {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .md-footer-meta__social {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 0.4rem 0;
+      margin: 0 0.4rem;
+    }
+
+    /* 图标行按版权行的行高（0.64rem × 1.6 = 1.024rem）占位并垂直居中 */
+    .md-footer-meta__social .md-social {
+      margin: 0;
+      padding: 0;
+      height: 1.024rem;
+      align-items: center;
+    }
+
+    .md-icp {
+      font-size: 0.64rem;
+      line-height: 1.6;
+    }
+
+    .md-icp a {
+      color: var(--md-footer-fg-color--lighter);
+    }
+
+    .md-icp a:hover,
+    .md-icp a:focus {
+      color: var(--md-footer-fg-color);
+    }
+
+    @media screen and (max-width: 44.9375em) {
+      .md-footer-meta__social {
+        align-items: center;
+        width: 100%;
+      }
+    }
   </style>
 {% endblock %}
 {% block scripts %}
