@@ -184,6 +184,10 @@ nav:
   - Home: index.md
   - 我的Linux学习:
     - linux/index.md
+    - 基础操作: linux/basics.md
+    - 操作系统管理: linux/system-management.md
+    - 系统监控: linux/monitoring.md
+    - 网络管理: linux/network.md
   - Blog:
     - blog/index.md
   - Plugins:
