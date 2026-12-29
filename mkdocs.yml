@@ -36,6 +36,7 @@ copyright: Designed by 盔盔葵 2026
 # Configuration
 theme:
   name: material
+  language: zh
   custom_dir: material/overrides
   features:
     - content.action.edit
@@ -202,22 +203,38 @@ nav:
       - 网络管理: linux/network.md
   - 观鸟日记:
     - birds/index.md
+    - 01 雁形目: birds/anseriformes.md
+    - 02 鸡形目: birds/galliformes.md
+    - 03 潜鸟目: birds/gaviiformes.md
+    - 04 鹱形目: birds/procellariiformes.md
+    - 05 䴙䴘目: birds/podicipediformes.md
+    - 06 红鹳目: birds/phoenicopteriformes.md
+    - 07 鹲形目: birds/phaethontiformes.md
+    - 08 鹳形目: birds/ciconiiformes.md
+    - 09 鹈形目: birds/pelecaniformes.md
+    - 10 鲣鸟目: birds/suliformes.md
+    - 11 鹰形目: birds/accipitriformes.md
+    - 12 鸨形目: birds/otidiformes.md
+    - 13 鹤形目: birds/gruiformes.md
+    - 14 鸻形目: birds/charadriiformes.md
+    - 15 沙鸡目: birds/pteroclidiformes.md
+    - 16 鸽形目: birds/columbiformes.md
+    - 17 鹃形目: birds/cuculiformes.md
+    - 18 鸮形目: birds/strigiformes.md
+    - 19 蛙口夜鹰目: birds/podargiformes.md
+    - 20 夜鹰目: birds/caprimulgiformes.md
+    - 21 雨燕目: birds/apodiformes.md
+    - 22 咬鹃目: birds/trogoniformes.md
+    - 23 佛法僧目: birds/coraciiformes.md
+    - 24 犀鸟目: birds/bucerotiformes.md
+    - 25 鴷形目: birds/piciformes.md
+    - 26 隼形目: birds/falconiformes.md
+    - 27 鹦形目: birds/psittaciformes.md
+    - 28 雀形目: birds/passeriformes.md
   - 博客:
     - blog/index.md
   - 游戏与实验:
-    - plugins/index.md
-    - Blog: plugins/blog.md
-    - Group: plugins/group.md
-    - Info: plugins/info.md
-    - Meta: plugins/meta.md
-    - Offline: plugins/offline.md
-    - Optimize: plugins/optimize.md
-    - Privacy: plugins/privacy.md
-    - Projects: plugins/projects.md
-    - Search: plugins/search.md
-    - Social: plugins/social.md
-    - Tags: plugins/tags.md
-    - Typeset: plugins/typeset.md
-    - Requirements:
-      - Image processing: plugins/requirements/image-processing.md
-      - Caching: plugins/requirements/caching.md
+    - lab/index.md
+    - "2048": lab/2048.md
+    - 贪吃蛇: lab/snake.md
+    - 记忆翻牌: lab/memory.md
