@@ -62,6 +62,10 @@ example.zip
 TODO
 tmp
 
+# WorkBuddy
+.workbuddy-ai/
+.workbuddy/
+
 # IDEs & Editors
 .idea
 *~

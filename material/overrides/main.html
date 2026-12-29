@@ -4,6 +4,48 @@
 {% extends "base.html" %}
 {% block extrahead %}
   <link rel="stylesheet" href="{{ 'assets/stylesheets/custom.f120bdc6.min.css' | url }}">
+  <style>
+    .md-header,
+    .md-tabs {
+      background-color: var(--md-default-bg-color);
+      color: var(--md-default-fg-color);
+    }
+
+    .md-tabs {
+      border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+    }
+
+    @media screen and (max-width: 76.234375em) {
+      .md-header {
+        border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+      }
+    }
+
+    .md-search__icon,
+    .md-search__input + .md-search__icon,
+    .md-search__input::placeholder {
+      color: var(--md-default-fg-color--light);
+    }
+
+    .md-header__button.md-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.2rem;
+      padding: 0.3rem;
+    }
+
+    .md-header__button.md-logo img {
+      width: auto;
+      height: 1.4rem;
+      filter: drop-shadow(0 0 0.04rem rgba(0, 0, 0, 0.35));
+    }
+
+    .md-nav--primary .md-nav__title[for="__drawer"] {
+      background-color: var(--md-default-bg-color);
+      color: var(--md-default-fg-color);
+    }
+  </style>
 {% endblock %}
 {% block scripts %}
   {{ super() }}
