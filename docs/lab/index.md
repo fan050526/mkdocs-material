@@ -5,7 +5,7 @@ description: 一些在浏览器里直接运行的小游戏
 
 # 游戏与实验
 
-拍照之余，做点好玩的。这里放了一些用 HTML / CSS / JavaScript 写的小游戏，全部在浏览器里运行，不需要安装任何东西。
+这里放了一些用 HTML / CSS / JavaScript 写的小游戏，全部在浏览器里运行。
 
 <div class="grid cards lab-cards" markdown>
 
@@ -17,13 +17,7 @@ description: 一些在浏览器里直接运行的小游戏
 
     [:octicons-arrow-right-24: 开始游戏](2048.md)
 
--   <span class="lab-emoji">🐍</span> **贪吃蛇**
 
-    ---
-
-    经典贪吃蛇，吃到果实会变长、加速。
-
-    [:octicons-arrow-right-24: 开始游戏](snake.md)
 
 -   <span class="lab-emoji">🦜</span> **记忆翻牌**
 
