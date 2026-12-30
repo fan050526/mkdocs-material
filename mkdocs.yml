@@ -128,6 +128,8 @@ extra:
       link: https://x.com/cockatoo_best
     - icon: fontawesome/brands/qq
       link: https://qm.qq.com/q/wFUqFWVXV
+    - icon: fontawesome/brands/bilibili
+      link: https://b23.tv/WFt1tfd
 
 # Extensions
 markdown_extensions:

@@ -16,91 +16,222 @@
   FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-  IN THE SOFTWARE.
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+  DEALINGS IN THE SOFTWARE.
 -->
 
 {% extends "main.html" %}
-
-<!-- Render hero under tabs -->
 {% block tabs %}
   {{ super() }}
-
-  <!-- Additional styles for landing page -->
   <style>
+    /* 首页：隐藏正文、侧栏与页脚，仅保留全幅背景 hero */
+    .md-header { position: initial; }
+    .md-main { display: none; }
 
-    /* Application header should be static for the landing page */
-    .md-header {
-      position: initial;
+    /* 全幅背景图 hero：内容靠左下角，像官网首页那样 */
+    .home-hero {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      box-sizing: border-box;
+      min-height: calc(100vh - 4.85rem);
+      min-height: calc(100svh - 4.85rem);
+      padding: 3rem 0 5.5rem;
+      overflow: hidden;
+      color: #fff;
+      text-align: left;
+      background-color: #22333b;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(15, 27, 35, .46) 0%,
+          rgba(15, 27, 35, .18) 46%,
+          rgba(15, 27, 35, .74) 100%
+        ),
+        url("{{ 'assets/images/home-background.png' | url }}");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
     }
 
-    /* Remove spacing, as we cannot hide it completely */
-    .md-main__inner {
+    /* 沿斜线方向（中下 → 右上角）叠加的对角渐变底 */
+    .home-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        52deg,
+        rgba(10, 22, 32, 0) 28%,
+        rgba(10, 22, 32, .08) 42%,
+        rgba(10, 22, 32, .34) 54%,
+        rgba(10, 22, 32, .62) 72%,
+        rgba(8, 18, 27, .78) 100%
+      );
+    }
+
+    /* 右下角小立绘 */
+    .home-hero__character {
+      position: absolute;
+      right: 10%;
+      bottom: 1.2rem;
+      z-index: 1;
+      width: auto;
+      height: clamp(14rem, 42vh, 23rem);
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 1rem 1.6rem rgba(6, 16, 24, .5));
+      animation: home-hero-rise .9s cubic-bezier(.2, .7, .3, 1) .25s both;
+    }
+
+    /* 移动端不显示顶部 tab 栏，仅扣除 header 高度（含 1px 底边框） */
+    @media screen and (max-width: 76.234375em) {
+      .home-hero {
+        min-height: calc(100vh - 2.45rem);
+        min-height: calc(100svh - 2.45rem);
+        padding-bottom: 3.2rem;
+      }
+
+      .home-hero__character {
+        right: 1rem;
+        bottom: 1rem;
+        height: clamp(10rem, 28vh, 17rem);
+      }
+    }
+
+    /* 手机竖屏：立绘贴右下角，正文上移避免与按钮重叠 */
+    @media screen and (max-width: 48em) and (orientation: portrait) {
+      .home-hero {
+        padding-bottom: 13.5rem;
+      }
+
+      .home-hero__character {
+        right: .8rem;
+        bottom: .8rem;
+        height: 12rem;
+      }
+    }
+
+    .home-hero__inner {
+      position: relative;
+      z-index: 1;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 61rem; /* 与 header / tabs 的 md-grid 同宽，左边缘对齐 */
+      margin: 0 auto;
+      padding: 0 .8rem;
+    }
+
+    .home-hero h1 {
+      margin: 0 0 .9rem;
+      color: #fff;
+      font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: .02em;
+      text-shadow: 0 .1rem 1.2rem rgba(10, 20, 26, .55);
+    }
+
+    .home-hero p {
+      max-width: 34rem;
+      margin: 0 0 1.8rem;
+      color: rgba(255, 255, 255, .93);
+      font-size: clamp(.8rem, 1.7vw, 1rem);
+      line-height: 1.9;
+      text-wrap: balance;
+      text-shadow: 0 .05rem .8rem rgba(10, 20, 26, .6);
+    }
+
+    .home-hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      justify-content: flex-start;
+    }
+
+    .home-hero .md-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      min-width: 7.5rem;
       margin: 0;
+      padding: .62rem 1.5rem;
+      border: .05rem solid rgba(255, 255, 255, .82);
+      border-radius: 999px;
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .03em;
+      line-height: 1.4;
+      background-color: rgba(255, 255, 255, .1);
+      -webkit-backdrop-filter: blur(.35rem);
+      backdrop-filter: blur(.35rem);
+      transition: background-color .25s, color .25s, border-color .25s, transform .25s;
     }
 
-    /* Hide main content for now */
-    .md-content {
-      display: none;
+    .home-hero .md-button:is(:focus, :hover) {
+      color: #1f3529;
+      background-color: rgba(255, 255, 255, .95);
+      border-color: rgba(255, 255, 255, .95);
+      transform: translateY(-.08rem);
     }
 
-    /* Hide table of contents */
-    @media screen and (min-width: 60em) {
-      .md-sidebar--secondary {
-        display: none;
-      }
+    .home-hero .md-button--primary {
+      color: #1f3529;
+      background-color: #fff;
+      border-color: #fff;
     }
 
-    /* Hide navigation */
-    @media screen and (min-width: 76.25em) {
-      .md-sidebar--primary {
-        display: none;
-      }
+    .home-hero .md-button--primary:is(:focus, :hover) {
+      color: #1f3529;
+      background-color: rgba(255, 255, 255, .88);
+      border-color: rgba(255, 255, 255, .88);
+    }
+
+    /* 内容入场动画 */
+    @keyframes home-hero-rise {
+      from { opacity: 0; transform: translateY(.9rem); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .home-hero__inner > * {
+      animation: home-hero-rise .7s cubic-bezier(.2, .7, .3, 1) both;
+    }
+
+    .home-hero__inner > :nth-child(2) { animation-delay: .1s; }
+    .home-hero__inner > :nth-child(3) { animation-delay: .2s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .home-hero__inner > *,
+      .home-hero__character { animation: none; }
     }
   </style>
-
-  <!-- Hero for landing page -->
-  <section class="mdx-container">
-    <div class="md-grid md-typeset">
-      <div class="mdx-hero">
-
-        <!-- Hero image -->
-        <div class="mdx-hero__image">
-          <img
-            src="assets/images/illustration.png"
-            alt=""
-            width="1659"
-            height="1200"
-            draggable="false"
-          >
-        </div>
-
-        <!-- Hero content -->
-        <div class="mdx-hero__content">
-          <h1>Technical documentation that just works</h1>
-          <p>{{ config.site_description }}. Set up in 5 minutes.</p>
-          <a
-            href="{{ page.next_page.url | url }}"
-            title="{{ page.next_page.title | e }}"
-            class="md-button md-button--primary"
-          >
-            Quick start
-          </a>
-          <a
-            href="{{ 'insiders/' | url }}"
-            title="Material for MkDocs Insiders"
-            class="md-button"
-          >
-            Get Insiders
-          </a>
-        </div>
+  <section class="home-hero">
+    <div class="home-hero__inner">
+      <h1>AoiKui's Website</h1>
+      <p>我与云鸠、学习笔记、观鸟日记，还有一些小实验</p>
+      <div class="home-hero__actions">
+        <a href="{{ page.next_page.url | url }}" title="{{ page.next_page.title | e }}" class="md-button md-button--primary">
+          开始探索
+        </a>
+        <a href="{{ 'blog/' | url }}" title="博客" class="md-button">
+          博客
+        </a>
       </div>
     </div>
+    <img
+      class="home-hero__character"
+      src="{{ 'assets/images/home-character.webp' | url }}"
+      alt=""
+      width="779"
+      height="960"
+      draggable="false"
+      aria-hidden="true"
+    >
   </section>
 {% endblock %}
-
-<!-- Content -->
 {% block content %}{% endblock %}
-
-<!-- Application footer -->
 {% block footer %}{% endblock %}
