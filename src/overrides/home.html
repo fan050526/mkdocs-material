@@ -72,18 +72,39 @@
       );
     }
 
-    /* 右下角小立绘 */
-    .home-hero__character {
+    /* 右下角小立绘与下方署名 */
+    .home-hero__character-wrap {
       position: absolute;
       right: 10%;
-      bottom: 1.2rem;
+      bottom: 1rem;
       z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .home-hero__character {
+      display: block;
       width: auto;
       height: clamp(14rem, 42vh, 23rem);
       pointer-events: none;
       user-select: none;
       filter: drop-shadow(0 1rem 1.6rem rgba(6, 16, 24, .5));
       animation: home-hero-rise .9s cubic-bezier(.2, .7, .3, 1) .25s both;
+    }
+
+    /* 与其余页面页脚 “Designed by 盔盔葵 2026”（.md-copyright__highlight）同步颜色与字号 */
+    .home-hero__credit {
+      margin-top: .3rem;
+      color: var(--md-footer-fg-color--light);
+      font-size: .64rem;
+      line-height: 1.6;
+      text-align: right;
+      white-space: nowrap;
+      text-shadow: 0 .05rem .5rem rgba(10, 20, 26, .6);
+      animation: home-hero-rise .7s cubic-bezier(.2, .7, .3, 1) .35s both;
     }
 
     /* 移动端不显示顶部 tab 栏，仅扣除 header 高度（含 1px 底边框） */
@@ -94,9 +115,12 @@
         padding-bottom: 3.2rem;
       }
 
-      .home-hero__character {
+      .home-hero__character-wrap {
         right: 1rem;
-        bottom: 1rem;
+        bottom: .8rem;
+      }
+
+      .home-hero__character {
         height: clamp(10rem, 28vh, 17rem);
       }
     }
@@ -104,12 +128,15 @@
     /* 手机竖屏：立绘贴右下角，正文上移避免与按钮重叠 */
     @media screen and (max-width: 48em) and (orientation: portrait) {
       .home-hero {
-        padding-bottom: 13.5rem;
+        padding-bottom: 15rem;
+      }
+
+      .home-hero__character-wrap {
+        right: .8rem;
+        bottom: .6rem;
       }
 
       .home-hero__character {
-        right: .8rem;
-        bottom: .8rem;
         height: 12rem;
       }
     }
@@ -206,13 +233,14 @@
 
     @media (prefers-reduced-motion: reduce) {
       .home-hero__inner > *,
-      .home-hero__character { animation: none; }
+      .home-hero__character,
+      .home-hero__credit { animation: none; }
     }
   </style>
   <section class="home-hero">
     <div class="home-hero__inner">
       <h1>AoiKui's Website</h1>
-      <p>我与云鸠、学习笔记、观鸟日记，还有一些小实验</p>
+      <p>我与云鸠、学习笔记、观鸟日记，一些好玩的小实验</p> 
       <div class="home-hero__actions">
         <a href="{{ page.next_page.url | url }}" title="{{ page.next_page.title | e }}" class="md-button md-button--primary">
           开始探索
@@ -222,15 +250,18 @@
         </a>
       </div>
     </div>
-    <img
-      class="home-hero__character"
-      src="{{ 'assets/images/home-character.webp' | url }}"
-      alt=""
-      width="779"
-      height="960"
-      draggable="false"
-      aria-hidden="true"
-    >
+    <div class="home-hero__character-wrap">
+      <img
+        class="home-hero__character"
+        src="{{ 'assets/images/home-character.webp' | url }}"
+        alt=""
+        width="779"
+        height="960"
+        draggable="false"
+        aria-hidden="true"
+      >
+      <div class="home-hero__credit">Art by 一道痕</div>
+    </div>
   </section>
 {% endblock %}
 {% block content %}{% endblock %}
